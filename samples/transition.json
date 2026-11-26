@@ -1,0 +1,53 @@
+{
+  "main": {
+    "open": {"show": "studio", "speakers": ["jia", "yi"]},
+    "old_routing": {
+      "show": "studio",
+      "channels": [
+        {"name": "bed", "speaker": null, "enabled": true, "gain": 1},
+        {"name": "mic", "speaker": "jia", "enabled": true, "gain": 3},
+        {"name": "room", "speaker": null, "enabled": true, "gain": 1}
+      ]
+    },
+    "first_seat": {"show": "studio", "seat": "headset", "speaker": "jia"},
+    "old_tick": {"show": "studio", "tick": 90, "samples": {"bed": 70, "mic": 20, "room": 0}},
+    "old_listen": {"show": "studio", "tick": 90, "seat": "headset", "request": "v1-jia"},
+    "transition_routing": {
+      "show": "studio",
+      "transition": true,
+      "channels": [
+        {"name": "bed", "speaker": null, "enabled": true, "gain": 1},
+        {"name": "mic", "speaker": "yi", "enabled": true, "gain": -2},
+        {"name": "sting", "speaker": null, "enabled": true, "gain": 1}
+      ]
+    },
+    "missing_old_send": {"show": "studio", "tick": 12, "samples": {"bed": 70, "mic": 20, "sting": 0}},
+    "try_routing_while_pending": {"show": "studio", "channels": [{"name": "bed", "speaker": null, "enabled": true, "gain": 2}]},
+    "midpoint_tick": {"show": "studio", "tick": 12, "samples": {"bed": 70, "mic": 20, "room": 0, "sting": 0}},
+    "listen_jia": {"show": "studio", "tick": 12, "seat": "headset", "request": "mid-jia"},
+    "handoff": {"show": "studio", "seat": "headset", "speaker": "yi"},
+    "listen_yi": {"show": "studio", "tick": 12, "seat": "headset", "request": "mid-yi"},
+    "new_tick": {"show": "studio", "tick": 4, "samples": {"bed": 70, "mic": 20, "sting": 0}},
+    "close": {"show": "studio"},
+    "expected": {
+      "missing_old_send": {"status": 400, "error": "missing_samples"},
+      "try_routing_while_pending": {"status": 409, "error": "transition_pending"},
+      "program_ticks": [90, 12, 4],
+      "program_public": [100, 80, 30],
+      "old_listen": 70,
+      "midpoint_listen": {"jia": 50, "yi": 100},
+      "transition": {"from_revision": 1, "to_revision": 2, "from_weight": 0.5, "to_weight": 0.5}
+    }
+  },
+  "negative_half": {
+    "open": {"show": "quiet", "speakers": ["jia", "yi"]},
+    "old_routing": {"show": "quiet", "channels": [{"name": "mic", "speaker": "jia", "enabled": true, "gain": 1}]},
+    "transition_routing": {"show": "quiet", "transition": true, "channels": [{"name": "mic", "speaker": "yi", "enabled": true, "gain": 1}]},
+    "midpoint_tick": {"show": "quiet", "tick": 1, "samples": {"mic": -1}},
+    "first_seat": {"show": "quiet", "seat": "headset", "speaker": "jia"},
+    "listen_jia": {"show": "quiet", "tick": 1, "seat": "headset", "request": "quiet-jia"},
+    "handoff": {"show": "quiet", "seat": "headset", "speaker": "yi"},
+    "listen_yi": {"show": "quiet", "tick": 1, "seat": "headset", "request": "quiet-yi"},
+    "expected": {"public": -1, "jia": -1, "yi": -1}
+  }
+}
