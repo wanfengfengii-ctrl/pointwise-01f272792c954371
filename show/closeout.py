@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from sqlite3 import Connection
 
+from routing.scenes import discard_pending_transition
 from show.lifecycle import require_session
 
 
@@ -14,6 +15,7 @@ def close_session(db: Connection, show: str, final_position: int | None) -> Clos
     session = require_session(db, show)
     if session.closed:
         return Closeout(show, session.final_position)
+    discard_pending_transition(db, show)
     db.execute(
         'UPDATE shows SET closed = 1, final_position = ? WHERE show = ?',
         (final_position, show),
